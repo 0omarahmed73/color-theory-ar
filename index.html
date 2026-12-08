@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="دليل تفاعلي بسيط لنظرية الألوان للمبتدئين">
+<title>نظرية الألوان ببساطة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column of lessons; each lesson = short text + a hands-on "playground" beside it, stacking on phones. RTL throughout. */
+:root{
+  --bg:#F1F2F5; --surface:#FFFFFF; --ink:#16171C; --muted:#5A5D6A; --line:#D9DBE3; --focus:#2F55FF;
+  --display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+  --r-sm:10px; --r-lg:22px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111217; --surface:#1A1C23; --ink:#ECEDF2; --muted:#9C9FAD; --line:#2B2E38; --focus:#7D95FF; color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111217; --surface:#1A1C23; --ink:#ECEDF2; --muted:#9C9FAD; --line:#2B2E38; --focus:#7D95FF; color-scheme:dark}
+
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;overflow-x:hidden}
+*{box-sizing:border-box}
+@media (pointer:fine){html.has-cursor, html.has-cursor *{cursor:none!important}}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+/* progress */
+.progress{position:fixed;inset:0 0 auto 0;height:4px;z-index:50;transform-origin:right;transform:scaleX(0);
+  background:linear-gradient(to left,hsl(0 85% 55%),hsl(45 95% 55%),hsl(120 60% 45%),hsl(200 85% 50%),hsl(270 70% 55%),hsl(330 80% 55%))}
+
+/* splash */
+.splash{position:fixed;inset:0;z-index:100;background:#0C0D11;display:grid;place-items:center;overflow:hidden}
+.splash .light{position:absolute;width:38vmin;height:38vmin;border-radius:50%;mix-blend-mode:screen;filter:blur(1px)}
+.splash .l1{background:#FF2A2A}.splash .l2{background:#22E04A}.splash .l3{background:#2B5BFF}
+.splash-word{position:relative;z-index:2;text-align:center;color:#fff;font-family:var(--display)}
+.splash-word b{display:block;font-size:clamp(44px,9vw,110px);font-weight:900;letter-spacing:-.01em}
+.splash-word span{display:block;font-size:clamp(15px,2vw,19px);opacity:.7;margin-top:6px}
+
+/* cursor */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;border-radius:50%;display:none}
+html.has-cursor .cur-dot, html.has-cursor .cur-ring{display:block}
+.cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--ink)}
+.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--ink);transition:width .25s,height .25s,margin .25s,background-color .25s,border-color .25s;opacity:.55}
+.cur-ring.big{width:70px;height:70px;margin:-35px 0 0 -35px;opacity:.9}
+.cur-ring.drag{width:56px;height:56px;margin:-28px 0 0 -28px;border-style:dashed;opacity:.9}
+
+/* hero */
+.hero{padding-block:clamp(48px,9vw,110px) 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,86px);font-weight:900;letter-spacing:-.015em}
+.hero h1 .soft{display:block;font-weight:400;font-size:.46em;color:var(--muted);margin-top:14px;letter-spacing:0}
+.hero p.lead{margin-top:24px;max-width:34em;font-size:19px;color:var(--muted)}
+.hero .start{margin-top:30px;display:inline-flex;gap:10px;align-items:center;font-family:var(--display);font-weight:600;font-size:17px;
+  color:var(--bg);background:var(--ink);border:0;border-radius:999px;padding:14px 26px;text-decoration:none}
+.hero-wheel{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.hero-wheel .disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 8%,transparent 62%),conic-gradient(hsl(0 90% 55%),hsl(30 95% 55%),hsl(60 95% 52%),hsl(90 70% 48%),hsl(120 65% 45%),hsl(170 70% 42%),hsl(200 85% 50%),hsl(230 75% 55%),hsl(270 70% 55%),hsl(300 70% 52%),hsl(330 85% 55%),hsl(360 90% 55%));
+  box-shadow:0 30px 80px -30px hsl(260 60% 40% / .45)}
+.hero-wheel .notch{position:absolute;inset:-14px;border-radius:50%;border:1.5px dashed var(--line)}
+.hero-wheel .tag{position:absolute;background:var(--surface);color:var(--ink);border:1px solid var(--line);font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px;white-space:nowrap}
+
+/* lesson */
+.lesson{padding-block:clamp(56px,8vw,110px)}
+.lesson + .lesson{border-top:1px solid var(--line)}
+.lesson-head{display:flex;gap:18px;align-items:baseline;margin-bottom:28px}
+.lesson-num{font-family:var(--display);font-weight:800;font-size:clamp(46px,6vw,72px);line-height:1;
+  background:linear-gradient(135deg,var(--c1,#f43),var(--c2,#fb3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lesson h2{font-size:clamp(28px,4vw,46px);font-weight:800}
+.grid2{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.prose{display:grid;gap:16px;max-width:34em}
+.prose p{color:var(--muted)}
+.prose strong{color:var(--ink);font-weight:600}
+.tip{border-inline-start:4px solid var(--tipc,var(--focus));padding:10px 16px;background:var(--surface);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:15.5px;color:var(--ink)}
+.play{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(18px,3vw,30px);min-width:0}
+.play-label{font-size:14px;color:var(--muted);margin-bottom:14px}
+
+/* 1. HSL */
+.swatch-big{height:200px;border-radius:16px;display:flex;align-items:flex-end;justify-content:space-between;padding:16px 18px;font-family:var(--display);font-weight:600;transition:color .2s}
+.ctrl{display:grid;gap:4px;margin-top:18px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.ctrl label small{color:var(--muted);font-weight:400}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:16px;border-radius:999px;background:var(--track,var(--line));margin:6px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid #16171C;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid #16171C}
+.strip{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin-top:20px}
+.strip div{aspect-ratio:1;border-radius:8px}
+.strip-cap{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 2. mixing */
+.mix-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:640px){.mix-row{grid-template-columns:1fr}}
+.paints{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+.paint{width:64px;height:64px;border-radius:46% 54% 50% 50% / 58% 55% 45% 42%;border:3px solid transparent;transition:transform .2s,border-color .2s}
+.paint[aria-pressed="true"]{border-color:var(--ink);transform:translateY(-6px) rotate(-6deg)}
+.mix-stage{height:170px;display:grid;place-items:center;position:relative}
+.mix-result{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);background:var(--line);text-align:center;padding:10px;line-height:1.3;font-size:15px}
+.mix-eq{text-align:center;font-size:15px;color:var(--muted);min-height:1.7em}
+.rgb-box{position:relative;height:250px;border-radius:16px;background:#050507;overflow:hidden;touch-action:none}
+.rgb-box{user-select:none;-webkit-user-select:none;isolation:isolate}
+.rgb-box .light{position:absolute;width:120px;height:120px;border-radius:50%;mix-blend-mode:screen;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .2s}
+.rgb-box .light.held{transform:scale(1.06)}
+.rgb-cap{font-size:14px;color:var(--muted);margin-top:10px}
+.sub-h{font-family:var(--display);font-weight:600;font-size:18px;margin-bottom:10px}
+
+/* 3. harmony */
+.harm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center}
+@media (max-width:720px){.harm{grid-template-columns:1fr}}
+.hwheel{position:relative;aspect-ratio:1;width:100%;max-width:340px;justify-self:center;border-radius:50%;touch-action:none;
+  background:radial-gradient(circle,var(--surface) 0 30%,transparent 30.5%),conic-gradient(hsl(0 85% 55%),hsl(60 90% 52%),hsl(120 65% 45%),hsl(180 70% 42%),hsl(240 75% 58%),hsl(300 70% 52%),hsl(360 85% 55%))}
+.hwheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.marker{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.marker.main{width:44px;height:44px;margin:-22px 0 0 -22px}
+.hcenter{position:absolute;inset:34%;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--muted);line-height:1.4;pointer-events:none}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.modes button{font:600 14.5px var(--body);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 15px}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mode-desc{font-size:15.5px;color:var(--muted);min-height:3.5em;margin-bottom:14px}
+.palette{display:flex;gap:8px}
+.palette div{flex:1;height:74px;border-radius:12px;display:flex;align-items:flex-end;padding:6px 8px;font:500 12px/1.2 ui-monospace,monospace;direction:ltr;justify-content:flex-start}
+.demo{margin-top:16px;border-radius:16px;padding:18px;display:grid;gap:12px;transition:background-color .3s}
+.demo .card{border-radius:12px;padding:14px 16px;transition:background-color .3s,color .3s}
+.demo .card h3{font-size:18px}
+.demo .card p{font-size:14px;opacity:.85}
+.demo .btn{justify-self:start;border-radius:999px;padding:8px 18px;font-weight:600;font-size:14px;transition:background-color .3s,color .3s}
+.ratio{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:12px}
+.ratio-cap{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+
+/* 4. warm cool */
+.temp{display:flex;gap:10px;height:320px}
+.temp .side{flex:1;border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:flex-grow .6s cubic-bezier(.2,.8,.2,1);overflow:hidden;min-width:0}
+.temp .side:hover,.temp .side:focus-within{flex-grow:1.9}
+.temp .warm{background:linear-gradient(160deg,hsl(48 95% 58%),hsl(22 92% 54%) 50%,hsl(355 80% 48%))}
+.temp .cool{background:linear-gradient(160deg,hsl(170 60% 50%),hsl(210 75% 48%) 50%,hsl(265 55% 42%))}
+.temp h3{font-size:clamp(24px,3vw,34px);font-weight:800}
+.temp p{font-size:15.5px;opacity:.95;max-width:26em}
+@media (max-width:640px){.temp{flex-direction:column;height:auto}.temp .side{min-height:200px}}
+
+/* 5. contrast */
+.ctr-sample{border-radius:16px;padding:26px;min-height:170px;display:grid;align-content:center;gap:6px}
+.ctr-sample h3{font-size:26px}
+.verdict{display:flex;align-items:center;gap:12px;margin-top:16px;font-weight:600}
+.verdict .num{font-family:var(--display);font-size:30px;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+.pill{font-size:13.5px;border-radius:999px;padding:4px 12px;font-weight:600}
+.pill.good{background:hsl(140 55% 88%);color:hsl(140 60% 22%)}
+.pill.ok{background:hsl(42 90% 85%);color:hsl(32 80% 25%)}
+.pill.bad{background:hsl(0 80% 90%);color:hsl(0 65% 32%)}
+
+/* 6. psychology */
+.feel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:820px){.feel{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:460px){.feel{grid-template-columns:1fr}}
+.feel article{position:relative;border-radius:18px;padding:20px;background:var(--surface);border:1px solid var(--line);overflow:hidden;min-height:190px;display:flex;flex-direction:column;gap:6px;transition:color .35s}
+.feel article::before{content:"";position:absolute;inset:0;background:var(--c);transform:scaleY(.06);transform-origin:bottom;transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:0}
+.feel article > *{position:relative;z-index:1}
+.feel article:hover::before,.feel article:focus-within::before,.feel article:focus::before{transform:scaleY(1)}
+.feel article:hover,.feel article:focus{color:var(--on)}
+.feel article:hover p,.feel article:focus p{color:var(--on)}
+.feel h3{font-size:24px;font-weight:800}
+.feel p{color:var(--muted);font-size:15px;transition:color .35s}
+.feel .use{font-size:13.5px;margin-top:auto;font-weight:600}
+
+/* rules */
+.rules{display:grid;gap:0;counter-reset:r}
+.rule{display:grid;grid-template-columns:70px 1fr;gap:18px;padding-block:22px;border-bottom:1px solid var(--line);align-items:start}
+.rule .dot{width:54px;height:54px;border-radius:50%}
+.rule h3{font-size:21px;font-weight:600}
+.rule p{color:var(--muted);margin-top:4px}
+footer{padding-block:50px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero .wrap,.grid2{grid-template-columns:1fr}
+  .hero-wheel{max-width:340px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<div dir="rtl" lang="ar">
+<div class="progress" aria-hidden="true"></div>
+
+<div class="splash" aria-hidden="true">
+  <div class="light l1"></div><div class="light l2"></div><div class="light l3"></div>
+  <div class="splash-word"><b>الألوان</b><span>أحمر + أخضر + أزرق = نور أبيض</span></div>
+</div>
+
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="hero-title">نظرية الألوان<span class="soft">من الصفر، ومن غير كلام معقد</span></h1>
+      <p class="lead">مش محتاج تكون رسام ولا مصمم. في عشر دقايق هتفهم ليه في ألوان بتركب على بعض وألوان لأ، وهتقدر تختار ألوان أوضتك أو بوستك أو موقعك وإنت واثق.</p>
+      <a class="start" href="#l1" data-cursor="big">يلا نبدأ</a>
+    </div>
+    <div class="hero-wheel" aria-hidden="true">
+      <div class="notch"></div>
+      <div class="disc"></div>
+      <span class="tag" style="top:4%;right:2%">دافي</span>
+      <span class="tag" style="bottom:6%;left:0">بارد</span>
+      <span class="tag" style="bottom:-2%;right:20%">كل لون ليه مكان</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 1 -->
+<section class="lesson" id="l1" style="--c1:#e8453c;--c2:#f6b93b">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">١</span><h2>أي لون في الدنيا = ٣ حاجات</h2></div>
+    <div class="grid2">
+      <div class="prose reveal">
+        <p>لما تبص على أي لون، اسأل نفسك ٣ أسئلة بس:</p>
+        <p><strong>الصبغة:</strong> ده لون إيه؟ أحمر؟ أزرق؟ أخضر؟ ده "اسم" اللون.</p>
+        <p><strong>التشبّع:</strong> هو صريح وحي، ولا باهت وقريب من الرمادي؟</p>
+        <p><strong>الإضاءة:</strong> فاتح ولا غامق؟ يعني ضفنا عليه أبيض ولا أسود؟</p>
+        <p class="tip">جرّب تحرّك المؤشرات. هتلاحظ إن "أزرق سماوي" و"كحلي" هما نفس الصبغة بالظبط، الفرق في الإضاءة بس.</p>
+      </div>
+      <div class="play reveal-play">
+        <div class="play-label">العب بالثلاث مؤشرات</div>
+        <div class="swatch-big" id="hslSwatch"><span id="hslName">أحمر</span><span id="hslHex" dir="ltr">#E8453C</span></div>
+        <div class="ctrl"><label for="hue">الصبغة <small>اسم اللون</small></label><input id="hue" type="range" min="0" max="359" value="4"></div>
+        <div class="ctrl"><label for="sat">التشبّع <small>صريح ولا باهت</small></label><input id="sat" type="range" min="0" max="100" value="78"></div>
+        <div class="ctrl"><label for="lig">الإضاءة <small>فاتح ولا غامق</small></label><input id="lig" type="range" min="5" max="95" value="57"></div>
+        <div class="strip" id="strip"></div>
+        <div class="strip-cap"><span>ضفنا أبيض (فاتح)</span><span>ضفنا أسود (غامق)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="lesson" id="l2" style="--c1:#2b5bff;--c2:#22c55e">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">٢</span><h2>الألوان بتتخلط إزاي؟</h2></div>
+    <div class="grid2">
+      <div class="prose reveal">
+        <p>في نوعين من الخلط، وده سر لخبطة ناس كتير:</p>
+        <p><strong>ألوان البوية (الورق والقماش):</strong> الأساسيين أحمر وأصفر وأزرق. كل ما تخلط أكتر، اللون يغمق لحد ما يقرّب للبني أو الأسود.</p>
+        <p><strong>ألوان النور (الموبايل والشاشات):</strong> الأساسيين أحمر وأخضر وأزرق، وعشان كده اسمها RGB. هنا كل ما تخلط أكتر، النور يفتح لحد ما يبقى أبيض.</p>
+        <p class="tip" style="--tipc:#22c55e">عشان كده اللون اللي بتشوفه على الشاشة ساعات بيطلع مختلف لما تطبعه.</p>
+      </div>
+      <div class="play reveal-play">
+        <div class="mix-row">
+          <div>
+            <div class="sub-h">بوية: اختار لونين</div>
+            <div class="paints">
+              <button class="paint" data-p="r" aria-pressed="false" aria-label="أحمر" style="background:#E23B2E" data-color="#E23B2E"></button>
+              <button class="paint" data-p="y" aria-pressed="false" aria-label="أصفر" style="background:#F7C531" data-color="#F7C531"></button>
+              <button class="paint" data-p="b" aria-pressed="false" aria-label="أزرق" style="background:#2453C9" data-color="#2453C9"></button>
+            </div>
+            <div class="mix-stage"><div class="mix-result" id="mixResult">اختار لونين</div></div>
+            <div class="mix-eq" id="mixEq" aria-live="polite"></div>
+          </div>
+          <div>
+            <div class="sub-h">نور: اسحب الدواير</div>
+            <div class="rgb-box" id="rgbBox">
+              <div class="light" data-drag style="background:#ff2020;top:30px;right:30px"></div>
+              <div class="light" data-drag style="background:#20ff30;top:30px;right:120px"></div>
+              <div class="light" data-drag style="background:#2040ff;top:110px;right:75px"></div>
+            </div>
+            <p class="rgb-cap">لما الدواير التلاتة يتقابلوا في النص بيطلع أبيض.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="lesson" id="l3" style="--c1:#a855f7;--c2:#f43f5e">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">٣</span><h2>عجلة الألوان: خريطة الألوان اللي بتركب على بعض</h2></div>
+    <div class="prose reveal" style="margin-bottom:28px;max-width:44em">
+      <p>رتّبنا الألوان في دايرة زي قوس قزح. السر كله إن <strong>المسافة بين الألوان على الدايرة هي اللي بتقولك هيركبوا على بعض ولا لأ</strong>. فيه "وصفات" ثابتة، جرّبها: اسحب النقطة الكبيرة على العجلة، وغيّر الوصفة.</p>
+    </div>
+    <div class="play reveal-play">
+      <div class="harm">
+        <div class="hwheel" id="hwheel" data-cursor="drag" role="slider" aria-label="اللون الأساسي على العجلة" aria-valuemin="0" aria-valuemax="359" aria-valuenow="210" tabindex="0">
+          <svg id="hlines" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <div class="hcenter">اسحب<br>أو استخدم الأسهم</div>
+        </div>
+        <div>
+          <div class="modes" id="modes">
+            <button data-m="comp" aria-pressed="true">متكامل</button>
+            <button data-m="ana" aria-pressed="false">متجاور</button>
+            <button data-m="tri" aria-pressed="false">ثلاثي</button>
+            <button data-m="split" aria-pressed="false">متكامل منقسم</button>
+            <button data-m="mono" aria-pressed="false">لون واحد</button>
+          </div>
+          <p class="mode-desc" id="modeDesc" aria-live="polite"></p>
+          <div class="palette" id="palette"></div>
+          <div class="demo" id="demo">
+            <div class="card"><h3>كده ألوانك شكلها هيبقى</h3><p>الخلفية واخدة أغلب المساحة، الكارت أقل، والزرار حتة صغيرة بس.</p></div>
+            <span class="btn">زرار مهم</span>
+          </div>
+          <div class="ratio" id="ratio"><div style="flex:6"></div><div style="flex:3"></div><div style="flex:1"></div></div>
+          <div class="ratio-cap"><span>٦٠٪ لون هادي</span><span>٣٠٪ لون تاني</span><span>١٠٪ لمسة</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="tip reveal" style="margin-top:22px;max-width:44em;--tipc:#a855f7"><strong>قاعدة ٦٠-٣٠-١٠:</strong> متوزّعش ألوانك بالتساوي. لون واحد ياخد أغلب المكان (٦٠٪)، لون تاني يسانده (٣٠٪)، ولون جريء يظهر في حتة صغيرة (١٠٪) عشان يلفت النظر.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="lesson" id="l4" style="--c1:#f97316;--c2:#0ea5e9">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">٤</span><h2>ألوان دافية وألوان باردة</h2></div>
+    <p class="reveal" style="color:var(--muted);max-width:40em;margin-bottom:24px">قسّم العجلة نصين. نص فيه لون النار والشمس، ونص فيه لون المية والسما. عدّي بالماوس على كل نص.</p>
+    <div class="temp reveal-play">
+      <div class="side warm" tabindex="0" data-cursor="big" data-color="#F26A2E">
+        <h3>دافي</h3>
+        <p>أحمر، برتقالي، أصفر. بيقرّب لك وبيدّي طاقة وحماس وجوع كمان. عشان كده مطاعم كتير بتستخدمه.</p>
+      </div>
+      <div class="side cool" tabindex="0" data-cursor="big" data-color="#2F7FD8">
+        <h3>بارد</h3>
+        <p>أزرق، أخضر، بنفسجي. بيبعد ويهدّي، وبيحسسك بالثقة والنظافة. عشان كده البنوك والمستشفيات بتحبه.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="lesson" id="l5" style="--c1:#16171c;--c2:#94a3b8">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">٥</span><h2>التباين: الكلام لازم يتقري</h2></div>
+    <div class="grid2">
+      <div class="prose reveal">
+        <p>أحلى ألوان في الدنيا مش هتنفع لو الكلام مش باين. <strong>التباين</strong> هو الفرق في الإضاءة بين لون الكلام ولون الخلفية.</p>
+        <p>فيه رقم بيقيس ده. كل ما يكبر، القراية تبقى أسهل. للكلام العادي حاول توصل لـ <strong>٤٫٥</strong> على الأقل.</p>
+        <p class="tip" style="--tipc:#94a3b8">خلي بالك: أحمر على أخضر ممكن يبان كويس ليك، بس ناس كتير عندهم عمى ألوان مش هيفرّقوا بينهم. الاعتماد على الفاتح والغامق أضمن.</p>
+      </div>
+      <div class="play reveal-play">
+        <div class="ctr-sample" id="ctrSample">
+          <h3>عرض النهارده بس</h3>
+          <p>اقرا الجملة دي. سهلة ولا بتتعب عينك؟</p>
+        </div>
+        <div class="ctrl"><label for="bgH">لون الخلفية</label><input id="bgH" type="range" min="0" max="359" value="220"></div>
+        <div class="ctrl"><label for="bgL">إضاءة الخلفية</label><input id="bgL" type="range" min="5" max="95" value="55"></div>
+        <div class="ctrl"><label for="txL">إضاءة الكلام</label><input id="txL" type="range" min="0" max="100" value="70"></div>
+        <div class="verdict" aria-live="polite"><span class="num" id="ctrNum">1.0</span><span class="pill" id="ctrPill"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="lesson" id="l6" style="--c1:#e11d48;--c2:#facc15">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">٦</span><h2>الألوان بتحسسنا بإيه؟</h2></div>
+    <p class="reveal" style="color:var(--muted);max-width:44em;margin-bottom:24px">ده إحساس شائع مش قانون. المعنى بيتغير من ثقافة لتانية ومن موقف لتاني، فاستخدمه كبداية مش كقاعدة نهائية. عدّي على أي كارت.</p>
+    <div class="feel">
+      <article tabindex="0" style="--c:#DC2B2B;--on:#fff" data-color="#DC2B2B"><h3>أحمر</h3><p>طاقة، حب، خطر، استعجال.</p><span class="use">تلاقيه في: الخصومات وزراير التحذير</span></article>
+      <article tabindex="0" style="--c:#F47A1F;--on:#1b1004" data-color="#F47A1F"><h3>برتقالي</h3><p>مرح، ودّ، حماس.</p><span class="use">تلاقيه في: الأكل والعروض</span></article>
+      <article tabindex="0" style="--c:#F5C518;--on:#1d1700" data-color="#F5C518"><h3>أصفر</h3><p>بهجة، شمس، انتباه.</p><span class="use">تلاقيه في: علامات التنبيه والأطفال</span></article>
+      <article tabindex="0" style="--c:#1F9D55;--on:#fff" data-color="#1F9D55"><h3>أخضر</h3><p>طبيعة، صحة، نجاح، "تمام".</p><span class="use">تلاقيه في: رسايل النجاح والبيئة</span></article>
+      <article tabindex="0" style="--c:#2156C9;--on:#fff" data-color="#2156C9"><h3>أزرق</h3><p>ثقة، هدوء، احترافية.</p><span class="use">تلاقيه في: البنوك والتطبيقات</span></article>
+      <article tabindex="0" style="--c:#7A3FC2;--on:#fff" data-color="#7A3FC2"><h3>بنفسجي</h3><p>فخامة، خيال، إبداع.</p><span class="use">تلاقيه في: منتجات التجميل والفن</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- rules -->
+<section class="lesson" id="rules" style="--c1:#22c55e;--c2:#2b5bff">
+  <div class="wrap">
+    <div class="lesson-head"><span class="lesson-num">✓</span><h2>الخلاصة في ٥ قواعد</h2></div>
+    <div class="rules">
+      <div class="rule reveal"><div class="dot" style="background:conic-gradient(hsl(210 80% 50%) 0 50%,hsl(30 90% 55%) 0)"></div><div><h3>ابدأ بلون واحد بتحبه</h3><p>وبعدين استخدم العجلة عشان تجيب له أصحاب: متكامل لو عايز حيوية، متجاور لو عايز هدوء.</p></div></div>
+      <div class="rule reveal"><div class="dot" style="background:conic-gradient(#e5e7eb 0 60%,#334155 0 90%,#f43f5e 0)"></div><div><h3>٦٠ - ٣٠ - ١٠</h3><p>لون كبير هادي، لون متوسط، ولمسة صغيرة جريئة. التوزيع ده لوحده بيخلي أي حاجة شكلها مرتب.</p></div></div>
+      <div class="rule reveal"><div class="dot" style="background:linear-gradient(90deg,#111 50%,#f5f5f5 50%)"></div><div><h3>الكلام لازم يبان</h3><p>فاتح على غامق أو غامق على فاتح. لو بتشك، غمّق الكلام أكتر.</p></div></div>
+      <div class="rule reveal"><div class="dot" style="background:linear-gradient(135deg,hsl(350 70% 52%),hsl(350 25% 75%))"></div><div><h3>قلّل التشبّع في المساحات الكبيرة</h3><p>الألوان الصريحة أوي بتتعب العين لو غطّت مساحة كبيرة. خلّيها للتفاصيل الصغيرة.</p></div></div>
+      <div class="rule reveal"><div class="dot" style="background:conic-gradient(hsl(0 80% 55%),hsl(120 60% 45%),hsl(240 70% 55%),hsl(360 80% 55%))"></div><div><h3>أقل أحسن</h3><p>تلاتة لأربع ألوان كفاية لأي تصميم. كل لون زيادة لازم يكون ليه سبب.</p></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">إعداد: Omar A. Saeed</div></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+document.documentElement.setAttribute('dir','rtl');
+document.documentElement.setAttribute('lang','ar');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG = typeof gsap !== 'undefined';
+const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ---------- color helpers ---------- */
+function hslRgb(h,s,l){h=((h%360)+360)%360;s/=100;l/=100;const a=s*Math.min(l,1-l);const f=n=>{const k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))};return [f(0),f(8),f(4)].map(x=>Math.round(x*255))}
+const hex=(h,s,l)=>'#'+hslRgb(h,s,l).map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+const hsl=(h,s,l)=>`hsl(${((h%360)+360)%360} ${s}% ${l}%)`;
+function lum(rgb){const c=rgb.map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function contrast(a,b){const A=lum(a),B=lum(b);return (Math.max(A,B)+.05)/(Math.min(A,B)+.05)}
+const onColor=(h,s,l)=>contrast(hslRgb(h,s,l),[255,255,255])>=contrast(hslRgb(h,s,l),[22,23,28])?'#fff':'#16171C';
+function hueName(h,s,l){
+  if(s<12) return l>80?'أبيض تقريبًا':l<20?'أسود تقريبًا':'رمادي';
+  h=((h%360)+360)%360;
+  let n = h<14?'أحمر':h<40?'برتقالي':h<66?'أصفر':h<155?'أخضر':h<192?'تركواز':h<250?'أزرق':h<285?'بنفسجي':h<335?'موف':'أحمر';
+  if(l<30) n+=' غامق'; else if(l>75) n+=' فاتح'; else if(s<35) n+=' باهت';
+  return n;
+}
+
+/* ---------- 1. HSL ---------- */
+const hue=$('#hue'),sat=$('#sat'),lig=$('#lig'),sw=$('#hslSwatch'),strip=$('#strip');
+for(let i=0;i<9;i++) strip.appendChild(document.createElement('div'));
+function drawHSL(){
+  const h=+hue.value,s=+sat.value,l=+lig.value;
+  sw.style.background=hsl(h,s,l); sw.style.color=onColor(h,s,l); sw.dataset.color=hex(h,s,l);
+  $('#hslName').textContent=hueName(h,s,l); $('#hslHex').textContent=hex(h,s,l);
+  hue.style.setProperty('--track',`linear-gradient(to left,${[0,60,120,180,240,300,360].map(x=>hsl(x,s||1,50)).join(',')})`);
+  sat.style.setProperty('--track',`linear-gradient(to left,${hsl(h,0,l)},${hsl(h,100,l)})`);
+  lig.style.setProperty('--track',`linear-gradient(to left,#000,${hsl(h,s,50)},#fff)`);
+  [...strip.children].forEach((d,i)=>{const L=92-i*10;d.style.background=hsl(h,s,L);d.dataset.color=hex(h,s,L)});
+}
+[hue,sat,lig].forEach(i=>i.addEventListener('input',drawHSL)); drawHSL();
+
+/* ---------- 2. mixing ---------- */
+const paints=$$('.paint'), res=$('#mixResult'), eq=$('#mixEq');
+const names={r:'أحمر',y:'أصفر',b:'أزرق'}, cols={r:'#E23B2E',y:'#F7C531',b:'#2453C9'};
+const mixes={ry:['برتقالي','#F07A22'],yb:['أخضر','#3A9A45'],rb:['بنفسجي','#7B3AA8']};
+let picked=[];
+paints.forEach(p=>p.addEventListener('click',()=>{
+  const k=p.dataset.p;
+  if(picked.includes(k)) picked=picked.filter(x=>x!==k); else {picked.push(k); if(picked.length>2) picked.shift();}
+  paints.forEach(q=>q.setAttribute('aria-pressed',picked.includes(q.dataset.p)));
+  if(picked.length===0){res.style.background='';res.textContent='اختار لونين';eq.textContent='';}
+  else if(picked.length===1){res.style.background=cols[picked[0]];res.textContent=names[picked[0]];eq.textContent='اختار لون كمان';}
+  else{const key=['r','y','b'].filter(x=>picked.includes(x)).join('');const [n,c]=mixes[key];
+    res.style.background=c;res.textContent=n;res.dataset.color=c;eq.textContent=`${names[picked[0]]} + ${names[picked[1]]} = ${n}`;
+    if(hasG&&!reduce) gsap.fromTo(res,{scale:.6,rotate:-20},{scale:1,rotate:0,duration:.7,ease:'elastic.out(1,.5)'});}
+}));
+
+/* draggable lights */
+const box=$('#rgbBox');
+let active=null, grabX=0, grabY=0, zTop=1;
+function moveLight(e){
+  if(!active) return;
+  e.preventDefault();
+  const b=box.getBoundingClientRect(), w=active.offsetWidth, h=active.offsetHeight;
+  const x=Math.max(-w/2,Math.min(b.width-w/2,e.clientX-b.left-grabX));
+  const y=Math.max(-h/2,Math.min(b.height-h/2,e.clientY-b.top-grabY));
+  active.style.left=x+'px'; active.style.top=y+'px';
+}
+function dropLight(){
+  if(!active) return;
+  active.classList.remove('held'); active=null;
+  ring&&ring.classList.remove('drag');
+  removeEventListener('pointermove',moveLight); removeEventListener('pointerup',dropLight); removeEventListener('pointercancel',dropLight);
+}
+$$('[data-drag]',box).forEach(el=>{
+  // switch from right-anchored to left-anchored once, so dragging math is simple
+  const b=box.getBoundingClientRect(), r=el.getBoundingClientRect();
+  el.style.right='auto'; el.style.left=(r.left-b.left)+'px'; el.style.top=(r.top-b.top)+'px';
+  el.addEventListener('pointerdown',e=>{
+    e.preventDefault();
+    active=el; el.classList.add('held'); el.style.zIndex=++zTop;
+    const rr=el.getBoundingClientRect(); grabX=e.clientX-rr.left; grabY=e.clientY-rr.top;
+    try{el.setPointerCapture(e.pointerId)}catch(_){}
+    ring&&ring.classList.add('drag');
+    addEventListener('pointermove',moveLight,{passive:false}); addEventListener('pointerup',dropLight); addEventListener('pointercancel',dropLight);
+  });
+  el.addEventListener('dragstart',e=>e.preventDefault());
+});
+addEventListener('resize',()=>$$('[data-drag]',box).forEach(el=>{
+  const b=box.getBoundingClientRect(), maxX=b.width-el.offsetWidth/2;
+  if(parseFloat(el.style.left)>maxX) el.style.left=maxX+'px';
+}));
+
+/* ---------- 3. harmony ---------- */
+const wheel=$('#hwheel'),lines=$('#hlines'),pal=$('#palette'),demo=$('#demo'),modeDesc=$('#modeDesc');
+let base=210, mode='comp';
+const desc={
+  comp:'لونين قصاد بعض على العجلة. بيدّوا أقوى تباين وحيوية. استخدم واحد كبير والتاني لمسة صغيرة.',
+  ana:'٣ ألوان جيران جنب بعض. هادية ومريحة للعين زي غروب الشمس أو ورق الشجر.',
+  tri:'٣ ألوان على مسافات متساوية زي المثلث. مبهجة ومتوازنة، بس خلّي واحد بس هو المسيطر.',
+  split:'لون أساسي، ومكان ما المكمّل بتاعه، خد الجارين اللي جنبه. حيوية زي المتكامل بس أخف على العين.',
+  mono:'لون واحد بس بدرجات فاتحة وغامقة. صعب تغلط فيه، وشكله أنيق ونضيف.'
+};
+function scheme(){
+  const H=base;
+  if(mode==='comp') return [[H,75,52],[H+180,75,52]];
+  if(mode==='ana') return [[H-30,70,52],[H,75,50],[H+30,70,52]];
+  if(mode==='tri') return [[H,75,52],[H+120,70,50],[H+240,70,52]];
+  if(mode==='split') return [[H,75,52],[H+150,70,50],[H+210,70,52]];
+  return [[H,70,30],[H,72,50],[H,70,72]];
+}
+const markers=[];
+function pos(h,r){const a=h*Math.PI/180;return [50+r*Math.sin(a),50-r*Math.cos(a)]}
+function drawHarm(){
+  const sc=scheme();
+  while(markers.length<sc.length){const m=document.createElement('div');m.className='marker';wheel.appendChild(m);markers.push(m)}
+  markers.forEach((m,i)=>{
+    if(i>=sc.length){m.hidden=true;return} m.hidden=false;
+    const [h,s,l]=sc[i]; const r=mode==='mono'?[44,38,32][i]:40;
+    const [x,y]=pos(h,r); m.style.left=x+'%';m.style.top=y+'%';m.style.background=hsl(h,s,l);
+    m.classList.toggle('main', mode==='mono'? i===1 : i===(mode==='ana'?1:0));
+  });
+  const pts=sc.map(([h],i)=>pos(h,mode==='mono'?[44,38,32][i]:40));
+  lines.innerHTML=`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="2 1.5" opacity=".9"/>`;
+  pal.innerHTML=sc.map(([h,s,l])=>`<div style="background:${hsl(h,s,l)};color:${onColor(h,s,l)}" data-color="${hex(h,s,l)}">${hex(h,s,l)}</div>`).join('');
+  // 60-30-10 demo
+  const main=sc[mode==='ana'?1:0], second=sc[mode==='mono'?0:(mode==='ana'?0:1)], accent=sc[sc.length-1];
+  const bg=[main[0],35,93], card=[second[0],second[1]-15,mode==='mono'?28:32], btn=mode==='mono'?[accent[0],80,60]:[accent[0],85,55];
+  demo.style.background=hsl(...bg);
+  const c=$('.card',demo); c.style.background=hsl(...card); c.style.color=onColor(...card);
+  const b=$('.btn',demo); b.style.background=hsl(...btn); b.style.color=onColor(...btn);
+  const rs=$('#ratio').children; rs[0].style.background=hsl(...bg);rs[1].style.background=hsl(...card);rs[2].style.background=hsl(...btn);
+  modeDesc.textContent=desc[mode];
+  wheel.setAttribute('aria-valuenow',Math.round(base)); wheel.setAttribute('aria-valuetext',hueName(base,75,52));
+}
+function setFromEvent(e){const r=wheel.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+  base=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;drawHarm()}
+wheel.addEventListener('pointerdown',e=>{wheel.setPointerCapture(e.pointerId);setFromEvent(e)});
+wheel.addEventListener('pointermove',e=>{if(wheel.hasPointerCapture(e.pointerId))setFromEvent(e)});
+wheel.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowDown'].includes(e.key)){base=(base+350)%360}else if(['ArrowRight','ArrowUp'].includes(e.key)){base=(base+10)%360}else return;e.preventDefault();drawHarm()});
+$$('#modes button').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.m;$$('#modes button').forEach(x=>x.setAttribute('aria-pressed',x===btn));drawHarm();
+  if(hasG&&!reduce) gsap.from('#palette div',{y:16,scale:.9,duration:.45,stagger:.05,ease:'back.out(2)'})}));
+drawHarm();
+
+/* ---------- 5. contrast ---------- */
+const bgH=$('#bgH'),bgL=$('#bgL'),txL=$('#txL'),cs=$('#ctrSample');
+function drawCtr(){
+  const h=+bgH.value,bl=+bgL.value,tl=+txL.value;
+  cs.style.background=hsl(h,55,bl); cs.style.color=hsl(h,20,tl);
+  const r=contrast(hslRgb(h,55,bl),hslRgb(h,20,tl));
+  $('#ctrNum').textContent=r.toFixed(1)+' : 1';
+  const p=$('#ctrPill');
+  if(r>=4.5){p.className='pill good';p.textContent='مريح وسهل القراية'}
+  else if(r>=3){p.className='pill ok';p.textContent='ينفع للعناوين الكبيرة بس'}
+  else{p.className='pill bad';p.textContent='صعب يتقري'}
+  bgH.style.setProperty('--track',`linear-gradient(to left,${[0,60,120,180,240,300,360].map(x=>hsl(x,55,bl)).join(',')})`);
+  bgL.style.setProperty('--track',`linear-gradient(to left,#000,${hsl(h,55,50)},#fff)`);
+  txL.style.setProperty('--track',`linear-gradient(to left,#000,#fff)`);
+}
+[bgH,bgL,txL].forEach(i=>i.addEventListener('input',drawCtr)); drawCtr();
+
+/* ---------- cursor ---------- */
+var ring=null;
+const fine=matchMedia('(pointer:fine)').matches;
+if(fine && hasG){
+  document.documentElement.classList.add('has-cursor');
+  const dot=$('.cur-dot'); ring=$('.cur-ring');
+  const dx=gsap.quickTo(dot,'x',{duration:.08}),dy=gsap.quickTo(dot,'y',{duration:.08});
+  const rx=gsap.quickTo(ring,'x',{duration:.4,ease:'power3'}),ry=gsap.quickTo(ring,'y',{duration:.4,ease:'power3'});
+  addEventListener('pointermove',e=>{dx(e.clientX);dy(e.clientY);rx(e.clientX);ry(e.clientY)});
+  document.addEventListener('pointerover',e=>{
+    const t=e.target;
+    const inter=t.closest('a,button,input,[data-cursor],[tabindex],[data-drag]');
+    const colorEl=t.closest('[data-color]');
+    ring.classList.toggle('big',!!inter && !t.closest('[data-cursor="drag"],[data-drag]'));
+    ring.classList.toggle('drag',!!t.closest('[data-cursor="drag"],[data-drag]'));
+    if(colorEl){ring.style.borderColor=colorEl.dataset.color;ring.style.backgroundColor=colorEl.dataset.color+'33'}
+    else{ring.style.borderColor='';ring.style.backgroundColor=''}
+  });
+  document.addEventListener('pointerleave',()=>gsap.to([dot,ring],{opacity:0,duration:.2}));
+  document.addEventListener('pointerenter',()=>gsap.to([dot,ring],{opacity:1,duration:.2}));
+}
+
+/* ---------- splash + scroll ---------- */
+const splash=$('.splash');
+function killSplash(){splash&&splash.remove()}
+if(!hasG||reduce){killSplash()}
+else{
+  setTimeout(()=>{if(document.body.contains(splash)) killSplash()},4500);
+  const tl=gsap.timeline({onComplete:killSplash});
+  tl.set('.splash .l1',{x:'-30vw',y:'-12vh'}).set('.splash .l2',{x:'30vw',y:'-12vh'}).set('.splash .l3',{x:0,y:'26vh'})
+    .from('.splash-word',{opacity:0,y:20,duration:.6,ease:'power2.out'},0.1)
+    .to('.splash .light',{x:0,y:(i)=>[-0,0,0][i],duration:1.1,ease:'power3.inOut'},0.2)
+    .to('.splash .l1',{x:'-6vmin',y:'-4vmin',duration:.5,ease:'power2.out'},1.3)
+    .to('.splash .l2',{x:'6vmin',y:'-4vmin',duration:.5,ease:'power2.out'},1.3)
+    .to('.splash .l3',{x:0,y:'5vmin',duration:.5,ease:'power2.out'},1.3)
+    .to('.splash',{clipPath:'circle(0% at 50% 50%)',duration:.9,ease:'power3.inOut'},2.0)
+    .from('.hero-title',{y:50,opacity:0,duration:.9,ease:'power3.out'},2.3)
+    .from('.hero .lead,.hero .start',{y:30,opacity:0,duration:.7,stagger:.1,ease:'power3.out'},2.45)
+    .from('.hero-wheel',{scale:.6,rotate:-120,opacity:0,duration:1.3,ease:'expo.out'},2.2);
+  gsap.set('.splash',{clipPath:'circle(150% at 50% 50%)'});
+}
+
+if(hasG && typeof ScrollTrigger!=='undefined'){
+  gsap.registerPlugin(ScrollTrigger);
+  if(!reduce && typeof Lenis!=='undefined'){
+    try{
+      const lenis=new Lenis({lerp:.09,smoothWheel:true});
+      lenis.on('scroll',ScrollTrigger.update);
+      gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
+      $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t){e.preventDefault();lenis.scrollTo(t,{offset:-20})}}));
+    }catch(err){}
+  }
+  gsap.to('.progress',{scaleX:1,ease:'none',scrollTrigger:{trigger:document.body,start:'top top',end:'bottom bottom',scrub:.3}});
+  if(!reduce){
+    gsap.to('.hero-wheel .disc',{rotate:220,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+    $$('.lesson').forEach(sec=>{
+      const head=$('.lesson-head',sec);
+      gsap.from(head.children,{y:40,opacity:.1,duration:.9,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 82%'}});
+      gsap.from($$('.reveal',sec),{y:28,opacity:.15,duration:.8,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:sec,start:'top 75%'}});
+      gsap.from($$('.reveal-play',sec),{y:60,scale:.97,opacity:.2,duration:1,ease:'power3.out',scrollTrigger:{trigger:sec,start:'top 70%'}});
+    });
+    gsap.from('.feel article',{y:50,rotate:(i)=>i%2?3:-3,opacity:.15,duration:.8,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:'.feel',start:'top 80%'}});
+    gsap.from('.rule .dot',{scale:0,rotate:-180,duration:.8,stagger:.1,ease:'back.out(1.8)',scrollTrigger:{trigger:'.rules',start:'top 80%'}});
+  }
+}
+})();
+</script>
+
+</body>
+</html>
